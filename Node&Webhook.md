@@ -160,51 +160,7 @@ Automate execution triggers so that code check-ins directly baseline pipeline ex
 2. Under the **Build Triggers** section block, select the checkbox for **GitHub hook trigger for GITScm polling**.
 3. Click **Save**.
 
-### 3. Pipeline Blueprint Reference File (`Jenkinsfile`)
-
-Ensure your repository contains a declarative tracking file matching the design format below to invoke tools and targets cleanly across your architecture:
-
-```groovy
-pipeline {
-    agent { label 'slave1' }
-    
-    tools {
-        jdk 'jdk21'
-        maven 'm3'
-    }
-    
-    environment {
-        // Force Docker to use BuildKit for faster, modern image construction
-        DOCKER_BUILDKIT = '1' 
-    }
-    
-    stages {
-        stage('Validation') {
-            steps {
-                echo "Running execution on node: ${env.NODE_NAME}"
-                sh 'java -version'
-                sh 'mvn -version'
-                sh 'docker ps' // Validates passwordless group socket access
-            }
-        }
-        
-        stage('Compile & Package') {
-            steps {
-                sh 'mvn clean package -DskipTests'
-            }
-        }
-        
-        stage('Container Construction') {
-            steps {
-                sh 'docker build -t springboot:1.0 .'
-            }
-        }
-    }
-}
-
-```
-
-### 4. Validation Workflow
+### 3. Validation Workflow
 
 * **Initial Bootstrap Execution:** Execute the first run **manually** inside Jenkins by clicking **Build Now**. This registers and baselines internal repository tracking indices.
 * **Automatic Integration Verification:** Modify a file in your repository locally, push a commit to the remote tracking branch, and verify that the automation webhook immediately registers and schedules a build on `slave1`.</YOUR_JENKINS_MASTER_PUBLIC_IP>
