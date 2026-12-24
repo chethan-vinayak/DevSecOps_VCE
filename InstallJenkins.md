@@ -138,6 +138,7 @@ echo "deb [signed-by=/etc/apt/keyrings/jenkins-keyring.asc]" \
     sudo systemctl enable jenkins
     sudo systemctl stop jenkins
     sudo systemctl disable jenkins
+    sudo systemctl restart jenkins
     ```
 
 6. **Access Jenkins**:
